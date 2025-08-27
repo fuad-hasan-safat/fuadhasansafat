@@ -6,21 +6,368 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+ /* Updated color tokens to match the green portfolio theme */
+  --background: #e8ffd7; /* Light Green for overall background */
+  --foreground: #3e5f44; /* Dark Green for primary text */
+  --card: #ffffff; /* White for card backgrounds */
+  --card-foreground: #3e5f44; /* Dark Green for text inside cards */
+  --popover: #ffffff; /* White for popover backgrounds */
+  --popover-foreground: #3e5f44; /* Dark Green for text inside popovers */
+  --primary: #3e5f44; /* Dark Green for primary action buttons */
+  --primary-foreground: #ffffff; /* White text on primary buttons */
+  --secondary: #5e936c; /* Medium Green for secondary actions */
+  --secondary-foreground: #ffffff; /* White text on secondary buttons */
+  --muted: #93da97; /* Soft Green for muted backgrounds */
+  --muted-foreground: #3e5f44; /* Dark Green for muted text */
+  --accent: #5e936c; /* Medium Green for accents */
+  --accent-foreground: #ffffff; /* White text on accent elements */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #f0f0f0; /* Light border for card elements */
+  --input: #ffffff; /* Input fields background */
+  --ring: rgba(62, 95, 68, 0.5); /* Soft ring effect */
+  --chart-1: #3e5f44; /* Dark Green for chart elements */
+  --chart-2: #5e936c; /* Medium Green for chart elements */
+  --chart-3: #93da97; /* Soft Green for chart elements */
+  --chart-4: #e8ffd7; /* Light Green for chart elements */
+  --chart-5: #ffffff; /* White for chart elements */
+  --radius: 0.5rem; /* Slight rounding for card corners */
+  --sidebar: #ffffff; /* Sidebar background */
+  --sidebar-foreground: #3e5f44; /* Dark Green for sidebar text */
+  --sidebar-primary: #5e936c; /* Medium Green for primary sidebar elements */
+  --sidebar-primary-foreground: #ffffff; /* White text on sidebar primary elements */
+  --sidebar-accent: #93da97; /* Soft Green for sidebar accents */
+  --sidebar-accent-foreground: #3e5f44; /* Dark Green for sidebar accent text */
+  --sidebar-border: #f0f0f0; /* Light border for sidebar */
+  --sidebar-ring: rgba(62, 95, 68, 0.3); /* Soft ring effect for sidebar */
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.dark {
+  /* Updated dark mode tokens to maintain green theme with proper contrast */
+  --background: #1a2e1f; /* Very dark green for dark mode background */
+  --foreground: #e8ffd7; /* Light green for dark mode text */
+  --card: #2a3f2f; /* Dark green for card backgrounds */
+  --card-foreground: #e8ffd7; /* Light green for text inside cards */
+  --popover: #2a3f2f; /* Dark green for popover backgrounds */
+  --popover-foreground: #e8ffd7; /* Light green for text inside popovers */
+  --primary: #93da97; /* Soft green for primary buttons in dark mode */
+  --primary-foreground: #1a2e1f; /* Dark green text on primary buttons */
+  --secondary: #5e936c; /* Medium green for secondary actions */
+  --secondary-foreground: #e8ffd7; /* Light green text on secondary buttons */
+  --muted: #3e5f44; /* Dark green for muted backgrounds */
+  --muted-foreground: #93da97; /* Soft green for muted text */
+  --accent: #5e936c; /* Medium green for accents */
+  --accent-foreground: #e8ffd7; /* Light green text on accent elements */
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: #3e5f44; /* Dark green borders */
+  --input: #2a3f2f; /* Dark green input backgrounds */
+  --ring: rgba(147, 218, 151, 0.5); /* Soft green ring effect */
+  --chart-1: #93da97; /* Soft green for chart elements */
+  --chart-2: #5e936c; /* Medium green for chart elements */
+  --chart-3: #3e5f44; /* Dark green for chart elements */
+  --chart-4: #e8ffd7; /* Light green for chart elements */
+  --chart-5: #ffffff; /* White for chart elements */
+  --sidebar: #2a3f2f; /* Dark green sidebar background */
+  --sidebar-foreground: #e8ffd7; /* Light green for sidebar text */
+  --sidebar-primary: #5e936c; /* Medium green for primary sidebar elements */
+  --sidebar-primary-foreground: #e8ffd7; /* Light green text on sidebar primary elements */
+  --sidebar-accent: #3e5f44; /* Dark green for sidebar accents */
+  --sidebar-accent-foreground: #93da97; /* Soft green for sidebar accent text */
+  --sidebar-border: #3e5f44; /* Dark green border for sidebar */
+  --sidebar-ring: rgba(147, 218, 151, 0.3); /* Soft green ring effect for sidebar */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Added custom animations and keyframes for enhanced portfolio */
+@layer utilities {
+  /* Floating animation for background elements */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+    66% {
+      transform: translateY(5px) rotate(-1deg);
+    }
+  }
+
+  /* Fade in up animation for content */
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gradient animation for text */
+  @keyframes gradient {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Pulse glow animation */
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(147, 218, 151, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(147, 218, 151, 0.6);
+    }
+  }
+
+  /* Scale bounce animation */
+  @keyframes scale-bounce {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Slide in from left */
+  @keyframes slide-in-left {
+    0% {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Slide in from right */
+  @keyframes slide-in-right {
+    0% {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Custom animation classes */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-scale-bounce {
+    animation: scale-bounce 2s ease-in-out infinite;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.6s ease-out forwards;
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Gradient text effect */
+  .gradient-text {
+    background: linear-gradient(135deg, #93da97, #5e936c, #3e5f44);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(147, 218, 151, 0.1);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #93da97, #5e936c);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5e936c, #3e5f44);
+  }
+
+  /* Smooth transitions for all interactive elements */
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Stagger animation delays for lists */
+  .stagger-1 {
+    animation-delay: 0.1s;
+  }
+  .stagger-2 {
+    animation-delay: 0.2s;
+  }
+  .stagger-3 {
+    animation-delay: 0.3s;
+  }
+  .stagger-4 {
+    animation-delay: 0.4s;
+  }
+  .stagger-5 {
+    animation-delay: 0.5s;
+  }
+  .stagger-6 {
+    animation-delay: 0.6s;
+  }
+}
+
+/* Added responsive design improvements */
+@layer components {
+  /* Mobile-first responsive typography */
+  .responsive-heading {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl;
+  }
+
+  .responsive-subheading {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl;
+  }
+
+  .responsive-body {
+    @apply text-base sm:text-lg md:text-xl;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-xl;
+  }
+}
+
+/* Added dark mode specific animations */
+.dark .animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.dark .glass {
+  background: rgba(62, 95, 68, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(147, 218, 151, 0.2);
+}
+
+/* Added accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-fade-in-up,
+  .animate-gradient,
+  .animate-pulse-glow,
+  .animate-scale-bounce,
+  .animate-slide-in-left,
+  .animate-slide-in-right {
+    animation: none;
+  }
+
+  .smooth-transition {
+    transition: none;
+  }
+}
+
+/* Added focus states for better accessibility */
+@layer base {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#93DA97];
+  }
 }
